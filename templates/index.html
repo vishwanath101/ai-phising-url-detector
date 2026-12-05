@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ PhishGuard AI</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#detection">Detection</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+
+        <h1>Stay Safe in the <span>Digital World</span></h1>
+
+        <p>
+            AI-Based Multi-Channel Phishing and Fraud Detection System.
+            Identify suspicious links, messages, emails and QR codes.
+        </p>
+
+        <a href="#detection" class="hero-button">Start Scanning</a>
+
+    </header>
+
+    <section class="section" id="detection">
+
+        <h2>Choose Your Detection Method</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🔗 URL Detection</h3>
+
+                <p>Analyze website URLs using machine learning.</p>
+
+                <form action="/check_url" method="POST">
+
+                    <input
+                        type="text"
+                        name="url"
+                        placeholder="Enter website URL"
+                        required
+                    >
+
+                    <button type="submit">Scan URL</button>
+
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>💬 SMS Detection</h3>
+
+                <p>Identify suspicious and fraudulent SMS messages.</p>
+
+                <button disabled>Coming Soon</button>
+            </div>
+
+            <div class="card">
+                <h3>📧 Email Detection</h3>
+
+                <p>Identify suspicious and phishing emails.</p>
+
+                <button disabled>Coming Soon</button>
+            </div>
+
+            <div class="card">
+                <h3>📷 QR Code Detection</h3>
+
+                <p>Scan QR codes and analyze their hidden URLs.</p>
+
+                <button disabled>Coming Soon</button>
+            </div>
+
+        </div>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>Scan Result</h2>
+
+            <p><strong>Website:</strong> {{ checked_url }}</p>
+
+            <h3>{{ result }}</h3>
+
+            <p>Malicious Probability: {{ probability }}%</p>
+
+            <p class="disclaimer">
+                This is a machine learning prediction, not a guarantee
+                of website safety.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <section class="about" id="about">
+
+        <h2>About PhishGuard AI</h2>
+
+        <p>
+            PhishGuard AI uses machine learning techniques to help
+            identify potentially malicious digital content.
+        </p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 PhishGuard AI | Cybersecurity Protection</p>
+    </footer>
+
+</body>
+</html>
